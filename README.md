@@ -22,8 +22,8 @@
 
 Key operational outcomes:
 - **Zero-Trust Security:** Mandatory TLS 1.2+ transport security, complete public access blocking, and ACL elimination (`BucketOwnerEnforced`).
-- **FinOps Optimization:** Automated hierarchical tiering (Standard -> Standard-IA -> Glacier Flexible -> Deep Archive) reducing storage costs by up to 95%.
-- **KMS Cost Reduction:** S3 Bucket Key reduces KMS request traffic and per-call charges by 99% during high-throughput ETL jobs.
+- **FinOps Optimization:** Automated lifecycle tiering (Standard -> Standard-IA -> Glacier Flexible -> Deep Archive) to lower cold-data storage costs (actual savings depend on object sizes, access patterns, and retrieval frequency).
+- **KMS Request Optimization:** S3 Bucket Key reduces KMS API call volume for high-throughput ETL workloads compared to per-object KMS calls.
 - **Ransomware & Tamper Defense:** Native object versioning with lifecycle cleanup protects critical data assets against accidental deletion and unauthorized overwrites.
 
 ---
@@ -66,7 +66,7 @@ Key operational outcomes:
 
 ## :sparkles: Key Enterprise Capabilities
 
-- :zap: **S3 Bucket Key Cost Optimization:** Decouples object encryption requests from AWS KMS pricing, achieving up to 99% cost reduction during heavy Spark and Athena read/write cycles.
+- :zap: **S3 Bucket Key Cost Optimization:** Reduces KMS encryption request volume during heavy Spark and Athena read/write cycles (actual savings depend on workload access patterns).
 - :shield: **Zero-Trust Access Control:** Disables legacy S3 Access Control Lists (ACLs) entirely, centralizing identity and permission governance through AWS IAM and bucket policies.
 - :arrows_counterclockwise: **Intelligent Multi-Stage Lifecycle:** Seamlessly migrates older telemetry and historical transactions across storage tiers without data rehydration overhead.
 - :recycle: **Orphaned Multipart Cleanup:** Automatically identifies and purges stalled multipart chunk uploads older than 7 days, preventing silent billing accumulation.
@@ -84,9 +84,12 @@ Key operational outcomes:
 |   `-- images/          # White-theme architectural blueprints and vector diagrams
 |       |-- architecture.svg
 |       `-- architecture-white.jpg
-|-- scripts/             # Operational validation and health check tooling
-|-- tests/               # Python-based syntax and policy validation tests
+|-- examples/
+|   `-- complete/        # End-to-end runnable example with customer-managed KMS key
+|-- tests/               # Python-based structural validation tests
 |-- .gitattributes       # Linguist configuration ensuring accurate language detection
+|-- .gitignore           # Ignore state, tfvars, and local caches
+|-- backend.tf.example   # Remote S3 state backend template
 |-- LICENSE              # MIT Open Source License
 |-- lifecycle.tf         # Multi-tier lifecycle transition and retention rules
 |-- main.tf              # S3 bucket, encryption, public access block, and security policies
